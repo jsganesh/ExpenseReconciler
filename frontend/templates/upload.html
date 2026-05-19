@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Upload - Expense Reconciler{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <h1 class="text-3xl font-bold text-gray-800">Upload Files</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-lg shadow p-6">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Upload Bank Statement (CSV)</h2>
+            <form hx-post="/api/upload/statement" hx-encoding="multipart/form-data" hx-target="#statement-result" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Bank Name</label>
+                    <input type="text" name="bank_name" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border" placeholder="e.g., Chase, Wells Fargo">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Statement Month</label>
+                    <input type="month" name="statement_month" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">CSV File</label>
+                    <input type="file" name="file" accept=".csv" required class="mt-1 block w-full p-2 border rounded-md">
+                </div>
+                <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700">
+                    Upload Statement
+                    <span class="htmx-indicator ml-2">Uploading...</span>
+                </button>
+            </form>
+            <div id="statement-result" class="mt-4"></div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow p-6">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Upload Bill/Receipt</h2>
+            <form hx-post="/api/upload/bill" hx-encoding="multipart/form-data" hx-target="#bill-result" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Source Type</label>
+                    <select name="source_type" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border">
+                        <option value="pdf">PDF Receipt</option>
+                        <option value="email">Email Confirmation</option>
+                        <option value="image">Image/Screenshot</option>
+                        <option value="scan">Scanned Document</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">File</label>
+                    <input type="file" name="file" accept=".pdf,.png,.jpg,.jpeg,.eml,.txt" required class="mt-1 block w-full p-2 border rounded-md">
+                </div>
+                <button type="submit" class="w-full bg-green-600 text-white py-2 rounded hover:bg-green-700">
+                    Upload Bill
+                    <span class="htmx-indicator ml-2">Processing...</span>
+                </button>
+            </form>
+            <div id="bill-result" class="mt-4"></div>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow p-6">
+        <h2 class="text-xl font-semibold text-gray-800 mb-4">Bulk Upload (Multiple Bills)</h2>
+        <form hx-post="/api/upload/bills/bulk" hx-encoding="multipart/form-data" hx-target="#bulk-result" class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Select Multiple Files</label>
+                <input type="file" name="files" multiple accept=".pdf,.png,.jpg,.jpeg,.eml,.txt" class="mt-1 block w-full p-2 border rounded-md">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Default Source Type</label>
+                <select name="source_type" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border">
+                    <option value="pdf">PDF</option>
+                    <option value="email">Email</option>
+                    <option value="image">Image</option>
+                    <option value="scan">Scan</option>
+                </select>
+            </div>
+            <button type="submit" class="w-full bg-purple-600 text-white py-2 rounded hover:bg-purple-700">
+                Upload All
+                <span class="htmx-indicator ml-2">Processing...</span>
+            </button>
+        </form>
+        <div id="bulk-result" class="mt-4"></div>
+    </div>
+</div>
+{% endblock %}

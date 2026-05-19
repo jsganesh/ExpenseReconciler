@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}History - Expense Reconciler{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <h1 class="text-3xl font-bold text-gray-800">Reconciliation History</h1>
+
+    <div class="bg-white rounded-lg shadow overflow-hidden">
+        <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-50">
+                <tr>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Month</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Run Date</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Matched</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Unmatched</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Discrepancy</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200" hx-get="/api/history" hx-trigger="load" hx-target="#history-body">
+                <tr id="history-body">
+                    <td colspan="6" class="px-6 py-4 text-center text-gray-500">Loading history...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="bg-white rounded-lg shadow p-6">
+        <h2 class="text-xl font-semibold text-gray-800 mb-4">Monthly Trends</h2>
+        <div id="trends-chart" class="h-64 flex items-center justify-center">
+            <p class="text-gray-500">Upload reconciliation data to see trends.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
