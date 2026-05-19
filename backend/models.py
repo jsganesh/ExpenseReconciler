@@ -27,6 +27,7 @@ class Transaction(Base):
     matched = Column(Boolean, default=False)
     match_id = Column(Integer, ForeignKey("matches.id"), nullable=True)
     statement = relationship("BankStatement", back_populates="transactions")
+    match = relationship("Match", back_populates="transaction", foreign_keys="Match.transaction_id")
 
 
 class Bill(Base):
@@ -42,7 +43,7 @@ class Bill(Base):
     uploaded_at = Column(DateTime, default=datetime.utcnow)
     matched = Column(Boolean, default=False)
     match_id = Column(Integer, ForeignKey("matches.id"), nullable=True)
-    match = relationship("Match", back_populates="bill")
+    match = relationship("Match", back_populates="bill", foreign_keys="Match.bill_id")
 
 
 class Match(Base):
@@ -57,8 +58,8 @@ class Match(Base):
     date_diff_days = Column(Integer, nullable=True)
     notes = Column(Text, nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow)
-    transaction = relationship("Transaction", back_populates="match")
-    bill = relationship("Bill", back_populates="match")
+    transaction = relationship("Transaction", back_populates="match", foreign_keys="Match.transaction_id")
+    bill = relationship("Bill", back_populates="match", foreign_keys="Match.bill_id")
 
 
 class ReconciliationRun(Base):
